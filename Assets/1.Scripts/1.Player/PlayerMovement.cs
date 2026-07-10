@@ -7,10 +7,14 @@ public class PlayerMovement : MonoBehaviour
     public float walkSpeed = 4f;
     public float sprintSpeed = 7f;
     public float jumpHeight = 1.2f;
+    public float crouchSpeed = 2f;
+    public float stealthSpeed = 2.8f;
     public float gravity = -9.81f;
 
     private CharacterController controller;
     private float verticalVelocity;
+    private bool isCrouched;
+    private bool autoRun;
 
     void Start()
     {
@@ -22,7 +26,8 @@ public class PlayerMovement : MonoBehaviour
     {
         
     Keyboard kb = Keyboard.current;
-    
+
+            // Movement reading
     float x = 0f;
     float z = 0f;
     if (kb.wKey.isPressed) z = 1f;
@@ -30,20 +35,58 @@ public class PlayerMovement : MonoBehaviour
     if (kb.dKey.isPressed) x = 1f;
     if (kb.aKey.isPressed) x = -1f;
 
-    Vector3 camForward =  cameraTransform.forward;
-    camForward.y = 0f;
-    camForward.Normalize();
-    Vector3 camRight = cameraTransform.right;
-    camRight.y = 0f;
-    camRight.Normalize();
+            //Auto Run ("= Key")
+    if (kb.equalsKey.wasPressedThisFrame) autoRun = !autoRun;
+    if (kb.sKey.isPressed) autoRun = false;
+    if (kb.wKey.isPressed) autoRun = false;
+    if (kb.aKey.isPressed) autoRun = false;
+    if (kb.dKey.isPressed) autoRun = false;
+    if (autoRun) z = 1f;
 
-    Vector3 direction = (camForward * z + camRight * x).normalized;
+            //Crouch Mode
+    if (kb.cKey.wasPressedThisFrame) SetCrouch(!isCrouched);
+    if(kb.leftShiftKey.isPressed && isCrouched) SetCrouch(false);
 
-    if(direction.magnitude > 0f)
-    {
-            transform.rotation = Quaternion.Euler(0f, cameraTransform.eulerAngles.y, 0f);
+            //Comportament changes
+    bool freeLook = kb.leftAltKey.isPressed;
+    bool aiming = Mouse.current.rightButton.isPressed;
+
+        Vector3 forward;
+        Vector3 right;
+
+        if (freeLook)
+        {
+forward = transform.forward;
+right = transform.right;
+        }
+        else 
+        {
+            forward = cameraTransform.forward;
+            right   = cameraTransform.right;
+        }
+
+    forward.y = 0f;
+    forward.Normalize();
+    right.y = 0f;
+    right.Normalize();
+
+    Vector3 direction = (forward * z + right * x).normalized;
+
+    //Head Rotation
+    if((direction.magnitude > 0f || aiming) && !freeLook){
+transform.rotation = Quaternion.Euler(0f, cameraTransform.eulerAngles.y, 0f);
     }
-float speed =kb.leftShiftKey.isPressed ? sprintSpeed : walkSpeed;
+
+        //Speed Scales
+
+    float speed;
+    if (isCrouched) speed = crouchSpeed;
+    else if (kb.leftCtrlKey.isPressed) speed = stealthSpeed;
+    else if (kb.leftShiftKey.isPressed && z > 0f) speed = sprintSpeed;
+    else speed = walkSpeed;
+
+
+    //Gravity + Jump
 
 if(controller.isGrounded)
 {
@@ -55,9 +98,17 @@ if(controller.isGrounded)
         {
             verticalVelocity += gravity * Time.deltaTime;                
         }
-
+            //Final Movement
         Vector3 motion = direction * speed;
         motion.y = verticalVelocity;
         controller.Move(motion * Time.deltaTime);
     }
+
+void SetCrouch(bool state)
+{
+    isCrouched = state;
+    transform.localScale = state ? new Vector3(1f, 0.6f, 1f) : Vector3.one;
+
+}
+
 }
