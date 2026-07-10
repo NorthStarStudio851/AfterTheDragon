@@ -15,10 +15,12 @@ public class PlayerMovement : MonoBehaviour
     private float verticalVelocity;
     private bool isCrouched;
     private bool autoRun;
+    private Animator animator; 
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
+        animator   = GetComponentInChildren<Animator>();
     }
 
     // Update is called once per frame
@@ -90,9 +92,15 @@ transform.rotation = Quaternion.Euler(0f, cameraTransform.eulerAngles.y, 0f);
 
 if(controller.isGrounded)
 {
+    //Jumping
     verticalVelocity = -2f;
+
     if (kb.spaceKey.wasPressedThisFrame)
-     verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+{
+    verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+    animator.SetTrigger("Jump");
+
+        }
 }
         else 
         {
@@ -102,13 +110,18 @@ if(controller.isGrounded)
         Vector3 motion = direction * speed;
         motion.y = verticalVelocity;
         controller.Move(motion * Time.deltaTime);
+
+//Animator
+        animator.SetFloat("Speed", direction.magnitude * speed);
+        animator.SetBool("Crouched", isCrouched);
+    
     }
 
 void SetCrouch(bool state)
 {
     isCrouched = state;
-    transform.localScale = state ? new Vector3(1f, 0.6f, 1f) : Vector3.one;
-
+    
 }
 
 }
+
