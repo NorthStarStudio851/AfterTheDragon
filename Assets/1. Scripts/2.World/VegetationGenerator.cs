@@ -16,6 +16,8 @@ public class VegetationGenerator : MonoBehaviour
     public float spawnClearRadius = 20f;
     public float minTreeDistance = 4f;
 
+    public LayerMask waterMak;
+
     private List<Vector3> placedTrees = new List<Vector3>();
 
     void Start()
@@ -64,7 +66,13 @@ if (player != null && Vector3.Distance(pos, player.position) < spawnClearRadius)
                 
                 }
             }
+
             if (tooClose)
+            {
+                continue;
+            }
+
+            if (Physics.CheckSphere(pos, 0.5f, waterMak))
             {
                 continue;
             }
