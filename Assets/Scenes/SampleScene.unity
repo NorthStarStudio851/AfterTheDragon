@@ -119,6 +119,62 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &91655804
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 91655805}
+  - component: {fileID: 91655806}
+  m_Layer: 0
+  m_Name: Flowers_Generator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &91655805
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 91655804}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.000015258789, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1541377761}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &91655806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 91655804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50fddd81749f9144dbbebc7f1a0fc6ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VegetationGenerator
+  prefabs:
+  - {fileID: 2139196112736627222, guid: 5fe996897999b244da8aabc9019d0480, type: 3}
+  - {fileID: 1916075683615877174, guid: fee65218d515c9545be816aff022f478, type: 3}
+  terrain: {fileID: 1016228239}
+  player: {fileID: 881405940}
+  treeCount: 50
+  maxAttempts: 1000
+  minHeight: 0.1
+  maxHeight: 20
+  maxSlope: 30
+  spawnClearRadius: 1
+  minTreeDistance: 2
 --- !u!1001 &190367537
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -517,7 +573,7 @@ GameObject:
   - component: {fileID: 617674261}
   - component: {fileID: 617674260}
   m_Layer: 0
-  m_Name: VegetationGenerator
+  m_Name: Trees_Generator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -535,7 +591,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50fddd81749f9144dbbebc7f1a0fc6ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VegetationGenerator
-  treePrefab: {fileID: 1509773994357740890, guid: 455c1cf74b90a46479696f732757e402, type: 3}
+  prefabs:
+  - {fileID: 1509773994357740890, guid: 455c1cf74b90a46479696f732757e402, type: 3}
+  - {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+  - {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
   terrain: {fileID: 1016228239}
   player: {fileID: 881405940}
   treeCount: 300
@@ -553,12 +612,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 617674259}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 90.72997, y: -0, z: 83.84613}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1.8066101, y: 0, z: 21.756989}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1541377761}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &832575517
 GameObject:
@@ -711,6 +770,61 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
   hitRange: 3
   hitDamage: 1
+--- !u!1 &919148491
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 919148492}
+  - component: {fileID: 919148493}
+  m_Layer: 0
+  m_Name: Branch_Generator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &919148492
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919148491}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.000015258789, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1541377761}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &919148493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919148491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50fddd81749f9144dbbebc7f1a0fc6ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VegetationGenerator
+  prefabs:
+  - {fileID: 1499015809605127353, guid: 19e069d4da9c8914c85466658d83202c, type: 3}
+  terrain: {fileID: 1016228239}
+  player: {fileID: 881405940}
+  treeCount: 50
+  maxAttempts: 1000
+  minHeight: 0.1
+  maxHeight: 20
+  maxSlope: 30
+  spawnClearRadius: 1
+  minTreeDistance: 2
 --- !u!1 &1016228237
 GameObject:
   m_ObjectHideFlags: 0
@@ -837,6 +951,156 @@ Transform:
   - {fileID: 323160812}
   - {fileID: 1853841779}
   m_Father: {fileID: 1016228240}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1319905380
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1319905381}
+  - component: {fileID: 1319905382}
+  m_Layer: 0
+  m_Name: Mushrooms_Generator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1319905381
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1319905380}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1541377761}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1319905382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1319905380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50fddd81749f9144dbbebc7f1a0fc6ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VegetationGenerator
+  prefabs:
+  - {fileID: 5616521950552836833, guid: c52d60baadca3a943966f6015dfbe483, type: 3}
+  - {fileID: 1285959162408881677, guid: e71f0ade30ee77d42bfcd5f8cd9b56da, type: 3}
+  terrain: {fileID: 1016228239}
+  player: {fileID: 881405940}
+  treeCount: 50
+  maxAttempts: 1000
+  minHeight: 0.1
+  maxHeight: 20
+  maxSlope: 30
+  spawnClearRadius: 1
+  minTreeDistance: 2
+--- !u!1 &1433401339
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1433401340}
+  - component: {fileID: 1433401341}
+  m_Layer: 0
+  m_Name: Bushes_Generator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1433401340
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433401339}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1541377761}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1433401341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433401339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50fddd81749f9144dbbebc7f1a0fc6ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VegetationGenerator
+  prefabs:
+  - {fileID: 4909749764859512128, guid: 6d199d23db855724f88ee00baa70cdc2, type: 3}
+  - {fileID: 1370044224766632888, guid: 424ea7ee23f62b14aa45cf220e18cf69, type: 3}
+  - {fileID: 3189748204904832597, guid: f7ad114d4551c6e449d940035f10053c, type: 3}
+  terrain: {fileID: 1016228239}
+  player: {fileID: 881405940}
+  treeCount: 50
+  maxAttempts: 1000
+  minHeight: 0.1
+  maxHeight: 20
+  maxSlope: 30
+  spawnClearRadius: 1
+  minTreeDistance: 2
+--- !u!1 &1541377760
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1541377761}
+  m_Layer: 0
+  m_Name: Generators_Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1541377761
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1541377760}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 88.92336, y: -0, z: 62.08914}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 617674261}
+  - {fileID: 1433401340}
+  - {fileID: 2122065935}
+  - {fileID: 1319905381}
+  - {fileID: 919148492}
+  - {fileID: 91655805}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1620644610 stripped
 Transform:
@@ -987,6 +1251,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2122065934
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2122065935}
+  - component: {fileID: 2122065936}
+  m_Layer: 0
+  m_Name: Rocks_Generator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2122065935
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2122065934}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1541377761}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2122065936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2122065934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50fddd81749f9144dbbebc7f1a0fc6ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VegetationGenerator
+  prefabs:
+  - {fileID: 4847582730187213045, guid: 483a3fa368e55d14c80c6f486dcae6d4, type: 3}
+  - {fileID: 8386681934817063641, guid: 5114629dfa102814584162c0be18a419, type: 3}
+  - {fileID: 3385428275299323188, guid: 397547550e62cb04aa90189011db51ee, type: 3}
+  terrain: {fileID: 1016228239}
+  player: {fileID: 881405940}
+  treeCount: 50
+  maxAttempts: 1000
+  minHeight: 0.1
+  maxHeight: 20
+  maxSlope: 30
+  spawnClearRadius: 1
+  minTreeDistance: 2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -997,4 +1318,4 @@ SceneRoots:
   - {fileID: 881405940}
   - {fileID: 1016228240}
   - {fileID: 1854564671}
-  - {fileID: 617674261}
+  - {fileID: 1541377761}

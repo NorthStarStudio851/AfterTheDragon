@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class VegetationGenerator : MonoBehaviour
 {
-    public GameObject treePrefab;
+    public GameObject[] prefabs;
     public Terrain terrain;
     public Transform player;
 
@@ -69,8 +69,10 @@ if (player != null && Vector3.Distance(pos, player.position) < spawnClearRadius)
                 continue;
             }
 
+            GameObject chosenPrefab = prefabs[Random.Range(0, prefabs.Length)];
+
             Quaternion rot = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
-            GameObject tree = Instantiate(treePrefab, pos, rot, transform);
+            GameObject tree = Instantiate(chosenPrefab, pos, rot, transform);
             tree.transform.localScale = Vector3.one * Random.Range (0.8f , 1.3f);
 
             placedTrees.Add(pos);
