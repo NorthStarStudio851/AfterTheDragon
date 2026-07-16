@@ -5,22 +5,21 @@ public class VegetationGenerator : MonoBehaviour
 {
     public GameObject[] prefabs;
     public Terrain terrain;
-    public Transform player;
-
     public int treeCount = 150;
     public int maxAttempts = 1000;
-
     public float minHeight = 1f;
     public float maxHeight = 40f;
     public float maxSlope  = 30f;
-    public float spawnClearRadius = 20f;
     public float minTreeDistance = 4f;
-
     public LayerMask waterMak;
+    public int roadLayerIndex = 1;
+    public float maxRoadAmount = 0.3f;
 
     private List<Vector3> placedTrees = new List<Vector3>();
 
-    void Start()
+    public static List<Vector3> allPositions = new List<Vector3>();
+
+    void Awake()
     {
         Generate();
     }
@@ -51,10 +50,7 @@ public class VegetationGenerator : MonoBehaviour
             {
                 continue;
             }
-if (player != null && Vector3.Distance(pos, player.position) < spawnClearRadius)
-            {
-                continue;
-            }
+
 
             bool tooClose = false;
             foreach (Vector3 other in placedTrees)
@@ -77,6 +73,11 @@ if (player != null && Vector3.Distance(pos, player.position) < spawnClearRadius)
                 continue;
             }
 
+            if(GetTextureWeight(pos, roadLayerIndex) > maxRoadAmount)
+            {
+                continue;
+            }
+
             GameObject chosenPrefab = prefabs[Random.Range(0, prefabs.Length)];
 
             Quaternion rot = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
@@ -84,7 +85,21 @@ if (player != null && Vector3.Distance(pos, player.position) < spawnClearRadius)
             tree.transform.localScale = Vector3.one * Random.Range (0.8f , 1.3f);
 
             placedTrees.Add(pos);
+            allPositions.Add(pos);
             planted++;
+
+            float GetTextureWeight(Vector3 worldPos, int layerIndex)
+            {
+                TerrainData data = terrain.terrainData;
+                Vector3 local = worldPos - terrain.transform.position;
+
+                int mapX = Mathf.RoundToInt(local.x / data.size.x * (data.alphamapWidth - 1));
+                int mapZ = Mathf.RoundToInt(local.z / data.size.z * (data.alphamapWidth - 1));
+
+                float[,,] alpha = data.GetAlphamaps(mapX, mapZ, 1, 1);
+
+                return alpha[0, 0, layerIndex];
+            }
         }
             Debug.Log("The forest has been planted: " + planted + "trees");
 
