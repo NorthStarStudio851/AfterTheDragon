@@ -55,11 +55,11 @@ public class PlayerSpawner : MonoBehaviour
             {
                 return;    
             }
-
+        }
             Debug.LogWarning("I did't found any space");
 
         }
     }
 
     
-}
+
